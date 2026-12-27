@@ -25,7 +25,7 @@ To use the Twikey API client, the following things are required:
 
 By far the easiest way to install the Twikey API client is to gem install it
 
-    $ gem install twikey_sdk
+    $ gem install twikey
 
 ## Usage ##
 

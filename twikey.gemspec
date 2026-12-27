@@ -3,7 +3,7 @@
 require_relative "lib/twikey/version"
 
 Gem::Specification.new do |spec|
-  spec.name          = "twikey_sdk"
+  spec.name          = "twikey"
   spec.version       = Twikey::VERSION
   spec.authors       = ["Koen Serry"]
   spec.summary       = "Ruby SDK for Twikey API"
