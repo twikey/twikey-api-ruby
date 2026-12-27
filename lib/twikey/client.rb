@@ -9,6 +9,9 @@ module Twikey
   VERSION = '0.1.0'
 
   class Client
+    # A session token is valid for 24 hours, renew after 23 to be safe (same as the other SDKs)
+    MAX_SESSION_AGE = 23 * 60 * 60
+
     attr_reader :base_url, :session_token, :user_agent
 
     def initialize(api_key:, url: 'https://api.twikey.com/creditor', user_agent: "twikey-ruby/v#{VERSION}")
@@ -96,7 +99,7 @@ module Twikey
 
     def authenticate()
       if @api_key
-        if (Time.now - @auth_time) < 43200  #12 hour
+        if @session_token && (Time.now - @auth_time) < MAX_SESSION_AGE
           return @session_token
         end
 
@@ -119,6 +122,12 @@ module Twikey
       raise AuthError, "Couldn't log in: no api_key set"
     end
 
+    # The server no longer knows our token (expired or invalidated), so log in again on the next call
+    def reset_session
+      @session_token = nil
+      @auth_time = Time.at(0)
+    end
+
     def join_url(*parts)
       parts.map.with_index do |part, index|
         index.zero? ? part.to_s.chomp('/') : part.to_s.gsub(%r{(^/|/$)}, '')
@@ -136,6 +145,7 @@ module Twikey
       when Net::HTTPSuccess
         JSON.parse(response.body)
       else
+        reset_session if response['ApiError'] == 'err_no_login'
         raise Error, "HTTP #{response.code}: #{response.message}\n#{response.body}"
       end
     end
@@ -150,6 +160,7 @@ module Twikey
       when Net::HTTPSuccess
         response.body
       else
+        reset_session if response['ApiError'] == 'err_no_login'
         raise Error, "HTTP #{response.code}: #{response.message}\n#{response.body}"
       end
     end
