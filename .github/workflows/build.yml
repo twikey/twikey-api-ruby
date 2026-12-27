@@ -16,7 +16,7 @@ jobs:
       # them fail each other with err_call_in_progress.
       max-parallel: 1
       matrix:
-        ruby-version: ['3.2', '3.3']
+        ruby-version: ['3.3', '3.4', '4.0']
 
     name: Ruby (${{ matrix.ruby-version }})
     steps:

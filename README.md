@@ -18,7 +18,7 @@ payment options of your favorite PSP to allow other customers to pay as well.
 To use the Twikey API client, the following things are required:
 
 + Get yourself a [Twikey account](https://www.twikey.com).
-+ Ruby >= 3.2
++ Ruby >= 3.3
 + Up-to-date OpenSSL (or other SSL/TLS toolkit)
 
 ## Gem Installation ##
