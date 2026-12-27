@@ -255,7 +255,7 @@ module Twikey
     end
 
     def new(params = {})
-      @client.post('/payment/link', params, true)
+      @client.post('/payment/link', params, form: true)
     end
 
     def feed(params = {})
