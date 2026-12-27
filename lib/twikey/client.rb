@@ -6,11 +6,14 @@ module Twikey
   class Error < StandardError; end
   class AuthError < StandardError; end
 
-  class Client
-    attr_reader :base_url, :session_token
+  VERSION = '0.1.0'
 
-    def initialize(api_key:, url: 'https://api.twikey.com/creditor')
+  class Client
+    attr_reader :base_url, :session_token, :user_agent
+
+    def initialize(api_key:, url: 'https://api.twikey.com/creditor', user_agent: "twikey-ruby/v#{VERSION}")
       @api_key = api_key
+      @user_agent = user_agent
       unless url.end_with?('/')
         url = url+ '/'
       end
@@ -60,6 +63,7 @@ module Twikey
       request = Net::HTTP::Get.new(uri)
       request['Authorization'] = authenticate
       request['Accept'] = 'application/json'
+      request['User-Agent'] = @user_agent
       perform_request(uri, request)
     end
 
@@ -69,6 +73,7 @@ module Twikey
       request = Net::HTTP::Get.new(uri)
       request['Authorization'] = authenticate
       request['Accept'] = 'application/pdf'
+      request['User-Agent'] = @user_agent
       perform_binary_request(uri, request)
     end
 
@@ -77,6 +82,7 @@ module Twikey
       request = Net::HTTP::Post.new(uri)
       request['Authorization'] = authenticate
       request['Accept'] = 'application/json'
+      request['User-Agent'] = @user_agent
       if form
         request.set_form_data(body)
       else
@@ -96,6 +102,7 @@ module Twikey
 
         uri = URI.parse(@base_url)
         request = Net::HTTP::Post.new(uri)
+        request['User-Agent'] = @user_agent
         request.set_form_data({ apiToken: @api_key })
 
         http = Net::HTTP.new(uri.host, uri.port)
