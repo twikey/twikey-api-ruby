@@ -1,1 +1,3 @@
-require_relative "twikey/client"
+# frozen_string_literal: true
+
+require_relative "twikey"
