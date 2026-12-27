@@ -2,9 +2,9 @@ name: build
 
 on:
   push:
-    branches: [ master ]
+    branches: [ master, main ]
   pull_request:
-    branches: [ master ]
+    branches: [ master, main ]
 
 jobs:
   test:
@@ -27,3 +27,6 @@ jobs:
           ruby-version: ${{ matrix.ruby-version }}
       - name: Run tests
         run: bundle install && bundle exec rake test
+        env:
+          TWIKEY_API_KEY: ${{ secrets.TWIKEY_API_KEY }}
+          CT: ${{ secrets.CT }}
