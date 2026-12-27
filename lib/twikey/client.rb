@@ -61,7 +61,7 @@ module Twikey
 
 
     def get(path, params = {})
-      uri = join_url(@base_url, path)
+      uri = URI.parse(join_url(@base_url, path))
       uri.query = URI.encode_www_form(params) unless params.empty?
       request = Net::HTTP::Get.new(uri)
       request['Authorization'] = authenticate
@@ -71,7 +71,7 @@ module Twikey
     end
 
     def get_binary(path, params = {})
-      uri = join_url(@base_url, path)
+      uri = URI.parse(join_url(@base_url, path))
       uri.query = URI.encode_www_form(params) unless params.empty?
       request = Net::HTTP::Get.new(uri)
       request['Authorization'] = authenticate
@@ -136,7 +136,7 @@ module Twikey
 
 
     def perform_request(uristr, request)
-      uri = URI.parse(uristr)
+      uri = URI(uristr)
       http = Net::HTTP.new(uri.host, uri.port)
       http.use_ssl = uri.scheme == 'https'
       response = http.request(request)
@@ -151,7 +151,7 @@ module Twikey
     end
 
     def perform_binary_request(uristr, request)
-      uri = URI.parse(uristr)
+      uri = URI(uristr)
       http = Net::HTTP.new(uri.host, uri.port)
       http.use_ssl = uri.scheme == 'https'
       response = http.request(request)
